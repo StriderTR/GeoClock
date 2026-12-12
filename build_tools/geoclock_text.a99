@@ -1,0 +1,46 @@
+STITLE TEXT 'GEOCLOCK 99/4A    FCTN+7=AID    '
+       BYTE 0
+SUTC   TEXT 'UTC   20'
+       BYTE 0
+SLOC   TEXT 'LOCAL 20'
+       BYTE 0
+SSUN   TEXT 'SUN   LAT '
+       BYTE 0
+SHOM   TEXT 'HOME  LAT '
+       BYTE 0
+SLON   TEXT '  LON '
+       BYTE 0
+SZON   TEXT 'ZONE UTC'
+       BYTE 0
+STRM   TEXT ' TRIM '
+       BYTE 0
+SHZ    TEXT 'HZ '
+       BYTE 0
+S00    TEXT '00'
+       BYTE 0
+S30    TEXT '30'
+       BYTE 0
+SENT   TEXT 'LOCAL YYMMDDHHMM '
+       BYTE 0
+SPAD5  TEXT '     '
+       BYTE 0
+SENT2  TEXT 'ENTER=SET FCTN+S=DEL FCTN+9=ESC '
+       BYTE 0
+SHL1   TEXT 'T=SET Z/X=ZONE S=SYNC U=CLK:UTC '
+       BYTE 0
+SHL2   TEXT 'ESDX=HOME ,/.=TRIM 5/6=HZ Q=QUIT'
+       BYTE 0
+S24    TEXT '   '
+       BYTE 0
+SAM    TEXT ' AM'
+       BYTE 0
+SPM    TEXT ' PM'
+       BYTE 0
+SGEO   TEXT 'GEOCLOCK'
+       BYTE 0
+S994   TEXT '99/4A'
+       BYTE 0
+SCRB   TEXT 'Created by:'
+       BYTE 0
+SCRC   TEXT 'The Classic Geek using Claude'
+       BYTE 0

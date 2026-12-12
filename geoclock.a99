@@ -33,7 +33,7 @@ SUNY   EQU >835C
 SUNI   EQU >835E
 FLAGS  EQU >8360            1=redraw map  2=redraw text  4=home moved
 ENTN   EQU >8362            -1 normal, 0..10 = digits typed in set-time mode
-KDIV   EQU >8364
+NOCLK  EQU >8364            key held at start: 32 (SPACE) = never ask PI.CLOCK
 STK    EQU >8370            stack top (5 levels)
 DAYC   EQU >3400            day colours   land lt.green / sea blue
 NIGC   EQU >C100            night colours land dk.green / sea black
@@ -113,7 +113,6 @@ VI7    MOVB *R1+,@VDPWD
        MOV R1,@RATE
        CLR @TRIM
        CLR @FRMS
-       CLR @KDIV
        CLR @FLAGS
        SETO @LASTK
        CLR @ENTN
@@ -132,7 +131,9 @@ VI7    MOVB *R1+,@VDPWD
        MOVB R1,@VDPWA
        LI R1,>0187
        BL @STG
-* PPEB clock read while the splash is showing
+* PPEB clock read while the splash is showing (SPACE held now = skip the clock)
+       BL @SCANK
+       MOV R1,@NOCLK
        MOV @CLKST,R1
        JEQ SPW
        BL @SYNC
@@ -956,8 +957,7 @@ KY1    CI R1,97
        CI R1,123
        JHE KY2
        AI R1,-32
-KY2    INC @KDIV
-       MOVB @FLAGS,R2
+KY2    MOVB @FLAGS,R2
        JNE KYA
        CI R1,8
        JL KY4
@@ -965,7 +965,7 @@ KY2    INC @KDIV
        JH KY4
        C R1,@LASTK
        JNE KY5
-       MOV @KDIV,R2
+       MOV @FRMS,R2
        ANDI R2,1
        JNE KY9
 KY5    MOV R1,@LASTK
@@ -1262,7 +1262,12 @@ SYNC   DECT R10
        MOV R11,*R10
        LI R2,8
        SZC R2,@FLAGS
-       MOV @CLKST,R14
+       MOV @NOCLK,R1
+       CI R1,32
+       JNE SY0
+       CLR @CLKST
+       JMP SY9
+SY0    MOV @CLKST,R14
        BL @CLKRD
        JEQ SY2
        CI R1,1
@@ -1447,17 +1452,28 @@ DC2    MOVB @VDPRD,*R3+
 * Record is  dow,MM/DD/YY,HH:MM:SS  - we just collect the integers.
 CLKRD  DECT R10
        MOV R11,*R10
-       LI R0,>3C00
+       LI R8,>5000
+CRO    LI R0,>3C00
        BL @VWAD
        LI R1,PABT
        LI R2,18
 CR1    MOVB *R1+,@VDPWD
        DEC R2
        JNE CR1
+       LI R0,>3C04
+       BL @VWAD
+       MOVB R8,@VDPWD
        BL @DSRCAL
        MOV R1,R9
-       JNE CRX
-       LI R0,>3C00
+       JEQ CROK
+       CI R9,10
+       JNE CRF
+       MOV R8,R8
+       JEQ CRF
+       CLR R8
+       JMP CRO
+CRF    B @CRX
+CROK   LI R0,>3C00
        BL @VWAD
        LI R1,>0200
        MOVB R1,@VDPWD
@@ -1605,6 +1621,7 @@ NODSR  LI R1,1
        MOV R1,@>8302
        RTWP
 * PAB: OPEN, INPUT+DISPLAY+VARIABLE+SEQUENTIAL (>14), buffer >3D00, reclen 80, PI.CLOCK
+* (CLKRD overwrites the reclen byte: 80 first, then 0, which the TIPI clock service accepts)
 PABT   BYTE >00,>14,>3D,>00,>50,>00,>00,>00,>00,8
        TEXT 'PI.CLOCK'
        EVEN
@@ -1881,6 +1898,9 @@ SCRC   TEXT 'The Classic Geek using Claude'
        BYTE 0
 
 * ---------------- generated data ----------------
+* FONT: 5x7 glyphs, mostly identical to Adafruit-GFX glcdfont.c
+* Copyright (c) 2012 Adafruit Industries.  All rights reserved.  BSD License.
+* Full conditions and disclaimer: THIRD_PARTY_NOTICES.txt
 FONT   BYTE 0,0,0,0,0,0,0,0,16,16,16,16,16,0,16,0
        BYTE 40,40,40,0,0,0,0,0,40,40,124,40,124,40,40,0
        BYTE 16,60,80,56,20,120,16,0,96,100,8,16,32,76,12,0

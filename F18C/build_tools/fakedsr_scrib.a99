@@ -1,0 +1,89 @@
+       AORG >4000
+       DATA >AA01,>0000,>0000,>0000,DSRLST,>0000
+       AORG >4010
+DSRLST DATA DSR2
+       DATA ENTD
+       BYTE 3
+       TEXT 'DSK'
+       EVEN
+DSR2   DATA >0000
+       DATA ENTP
+       BYTE 2
+       TEXT 'PI'
+       EVEN
+ENTD   RT
+ENTP   LI R1,>7777
+       LI R2,>8320
+SCB    MOV R1,*R2+
+       CI R2,>8350
+       JL SCB
+       LI R2,>8360
+SCC    MOV R1,*R2+
+       CI R2,>8370
+       JL SCC
+       MOV @>8356,R0
+       S @>8354,R0
+       AI R0,-10
+       MOV R0,R5
+       SWPB R0
+       MOVB R0,@>8C02
+       SWPB R0
+       MOVB R0,@>8C02
+       MOVB @>8800,R1
+       MOVB @>8800,R2
+       MOVB @>8800,R3
+       MOVB @>8800,R4
+       MOVB @>8800,R6
+       SRL R4,8
+       ANDI R3,>FF00
+       A R4,R3
+       SRL R1,8
+       SRL R2,8
+       SRL R6,8
+       MOV R1,R1
+       JNE NOTOPN
+* OPEN: a real DSR validates the attributes (INPUT|VARIABLE|DISPLAY|SEQUENTIAL, reclen 80)
+       CI R2,>14
+       JNE BADATR
+       CI R6,>50
+       JEQ DONE
+BADATR MOV R5,R0
+       INC R0
+       ORI R0,>4000
+       SWPB R0
+       MOVB R0,@>8C02
+       SWPB R0
+       MOVB R0,@>8C02
+       LI R2,>5400
+       MOVB R2,@>8C00
+       JMP DONE
+NOTOPN CI R1,2
+       JNE DONE
+       MOV R5,R0
+       AI R0,5
+       ORI R0,>4000
+       SWPB R0
+       MOVB R0,@>8C02
+       SWPB R0
+       MOVB R0,@>8C02
+       MOVB @CLKLEN,@>8C00
+       MOV R3,R0
+       ORI R0,>4000
+       SWPB R0
+       MOVB R0,@>8C02
+       SWPB R0
+       MOVB R0,@>8C02
+       LI R7,CLKTXT
+       MOVB @CLKLEN,R8
+       SRL R8,8
+CL1    MOVB *R7+,@>8C00
+       DEC R8
+       JNE CL1
+DONE   INCT R11
+       RT
+CLKLEN BYTE 19
+       EVEN
+CLKTXT TEXT '5,11/14/26,18:42:07'
+       BYTE 0
+       TEXT '                                  '
+       END

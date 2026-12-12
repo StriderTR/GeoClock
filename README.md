@@ -12,10 +12,15 @@ Please see the PDF manual for detailed instructions.
 
 ## Two versions
 
-| Version | Source file | Runs on |
+| Version | ROM files | Runs on |
 |---|---|---|
-| Graphics II | `geoclock.a99` | A stock TI-99/4A. Also works with an F18A or Pico9918. |
-| Pico9918/F18A | `geoclock_f18.a99` | Only systems with a Pico9918 or F18A. |
+| Graphics II | `GEOCLOCKC.bin` + `GEOCLOCKG.bin` | A stock TI-99/4A. Also works with an F18A or Pico9918. |
+| Pico9918/F18A | `GEOCLOCKF18C.bin` + `GEOCLOCKF18G.bin` | Only systems with a Pico9918 or F18A. |
+
+The download also includes:
+
+- `GEOCLOCK-MANUALC.bin`: a Graphics II ROM that skips the clock check at startup. Use it with `GEOCLOCKG.bin`.
+- `GEOCLOCKF18ALTC.bin`: an F18A ROM with an alternate pixel order. Use it with `GEOCLOCKF18ALTG.bin`.
 
 The Pico9918/F18A version has enhanced graphics and more features, such as world city times and other information. Move the cursor onto a city dot to see details about that city.
 
@@ -33,7 +38,7 @@ The Pico9918/F18A version has enhanced graphics and more features, such as world
 
 ### TIPI users
 
-If GeoClock hangs at startup, it is having trouble getting the time from your TIPI, or your TIPI isn't configured for NTP. Hold the space bar while GeoClock loads, until the loading screen disappears, to skip the time lookup and go straight to manual entry.
+If GeoClock hangs at startup, it is having trouble getting the time from your TIPI, or your TIPI isn't configured for NTP. Hold the space bar as GeoClock starts, until the loading screen disappears, to skip the time lookup and go straight to manual entry. GeoClock has not been tested by its author on a real TIPI.
 
 ## Controls
 
@@ -52,7 +57,23 @@ If GeoClock hangs at startup, it is having trouble getting the time from your TI
 
 ## Building from source
 
-Both versions are written in TMS9900 assembly and build as 8K cartridge ROMs that load at `>6000`. The Pico9918/F18A version also needs its GROM data image, `GEOCLOCKF18G.bin`.
+GeoClock is written in TMS9900 assembly. You need Python 3 and Pillow. The assembler (`tms9900asm.py`) is included.
+
+```
+cd build_tools
+python3 build.py
+
+cd ../F18C/build_tools
+python3 build_f18.py
+```
+
+The ROM and GROM files appear in the folder where you ran the build. `GEOCLOCKF18ALTG.bin` in the release is a copy of `GEOCLOCKF18G.bin`.
+
+| File or folder | Contents |
+|---|---|
+| `geoclock.a99`, `F18C/geoclock_f18.a99` | Full assembly listings, written by the build |
+| `build_tools/geoclock_code.a99` | Main code (both `build_tools` folders have a copy, so change both) |
+| `build_tools/`, `F18C/build_tools/` | Build scripts, data, assembler, test emulators and tests |
 
 ## Credits
 
@@ -62,4 +83,6 @@ Visit [The Classic Geek blog](https://theclassicgeek.blogspot.com) and the [Soft
 
 ## License
 
-GeoClock is 100% freeware and open source, for anyone to do with as they please. I only ask that you link back to [The Classic Geek blog](https://theclassicgeek.blogspot.com) for as long as it exists.
+GeoClock is 100% freeware and open source, released under the Unlicense (see `LICENSE.txt`), for anyone to do with as they please. I would appreciate a link back to [The Classic Geek blog](https://theclassicgeek.blogspot.com) for as long as it exists.
+
+One exception: most of the 5x7 text font matches the classic Adafruit GFX font, which keeps its BSD license. If you pass GeoClock on, include `THIRD_PARTY_NOTICES.txt`.
