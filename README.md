@@ -1,10 +1,10 @@
 # GeoClock 99/4A
 
-![GeoClock 99/4A screenshot](https://stridertr.github.io/ClassicGeekSoftware/geoclock.jpg)
-
 A world time clock with a day/night map for the Texas Instruments TI-99/4A.
 
 GeoClock is inspired by [GeoClock](https://archive.org/details/msdos_shareware_fb_GEOCLOCK) from the MS-DOS days, recreated (to at least some degree) on the TI-99/4A.
+
+![GeoClock 99/4A screenshot](https://stridertr.github.io/ClassicGeekSoftware/geoclock.jpg)
 
 ## Download
 
