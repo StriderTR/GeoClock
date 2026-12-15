@@ -10,27 +10,38 @@ GeoClock is inspired by [GeoClock](https://archive.org/details/msdos_shareware_f
 
 **[Get the latest release](https://github.com/StriderTR/GeoClock/releases/latest)**
 
-Please see the PDF manual for detailed instructions.
+Please see the PDF manual for detailed instructions. (The manual still describes the v1.0 file names. Use the banked files listed below.)
 
 ## Two versions
 
-| Version | ROM files | Runs on |
+Each version comes as a single banked ROM file. It works on both the PicoPEB and the FinalGROM 99.
+
+| Version | File | Runs on |
 |---|---|---|
-| Graphics II | `GEOCLOCKC.bin` + `GEOCLOCKG.bin` | A stock TI-99/4A. Also works with an F18A or Pico9918. |
-| Pico9918/F18A | `GEOCLOCKF18C.bin` + `GEOCLOCKF18G.bin` | Only systems with a Pico9918 or F18A. |
+| Graphics II | `GeoClock8.bin` | A stock TI-99/4A. Also works with an F18A or Pico9918. |
+| Pico9918/F18A | `GeoClockF18-8.bin` | Only systems with a Pico9918 or F18A. |
 
-The download also includes:
+Two more files are included for special cases:
 
-- `GEOCLOCK-MANUALC.bin`: a Graphics II ROM that skips the clock check at startup. Use it with `GEOCLOCKG.bin`.
-- `GEOCLOCKF18ALTC.bin`: an F18A ROM with an alternate pixel order. Use it with `GEOCLOCKF18ALTG.bin`.
+- `GeoClockManual8.bin`: a Graphics II edition that skips the clock check at startup (manual time entry only).
+- `GeoClockF18Alt8.bin`: an F18A edition with an alternate pixel order.
 
 The Pico9918/F18A version has enhanced graphics and more features, such as world city times and other information. Move the cursor onto a city dot to see details about that city.
+
+### Older two-file versions (release v1.0)
+
+Release v1.0 used a ROM file plus a GROM file (`GEOCLOCKC.bin` + `GEOCLOCKG.bin`, and the F18 pair). Those files need no 32K expansion, but they load only on the PicoPEB. The FinalGROM 99 needs the new banked files. Version 1.0 stays available under Releases for consoles without the 32K expansion.
 
 ## Requirements
 
 - A Texas Instruments TI-99/4A
-- A ROM loader such as PicoPEB or FinalGROM
-- Neither version needs 32K RAM expansion or SAMS
+- A **32K memory expansion**. The banked versions copy the program into expansion RAM and run it from there.
+- A ROM loader such as PicoPEB or FinalGROM 99
+- SAMS is not needed
+
+## FinalGROM 99 file names
+
+The FinalGROM 99 reads SD card names in the old 8.3 style. A banked image such as `GeoClock8.bin` loads fine, because it is one file. If you ever rename or add games that come as separate C, D and G files, keep each name at 8 characters or fewer before `.bin` (the final C, D or G letter counts), with no spaces. Longer names get shortened by the SD card, and the FinalGROM then loses track of which file is which.
 
 ## Setting the time
 
@@ -61,6 +72,17 @@ If GeoClock hangs at startup, it is having trouble getting the time from your TI
 
 GeoClock is written in TMS9900 assembly. You need Python 3 and Pillow. The assembler (`tms9900asm.py`) is included.
 
+**Banked editions** (the current release):
+
+```
+python3 banked/make_banked.py
+python3 banked/test_banked.py
+```
+
+The files appear in `banked/out/`. `make_banked.py` takes the same sources as the older build and converts every GROM read into a read from a ROM data bank. See the notes at the top of that script for how the banks are laid out.
+
+**Older two-file editions** (release v1.0):
+
 ```
 cd build_tools
 python3 build.py
@@ -69,13 +91,14 @@ cd ../F18C/build_tools
 python3 build_f18.py
 ```
 
-The ROM and GROM files appear in the folder where you ran the build. `GEOCLOCKF18ALTG.bin` in the release is a copy of `GEOCLOCKF18G.bin`.
+The ROM and GROM files appear in the folder where you ran the build. `GEOCLOCKF18ALTG.bin` in the v1.0 release is a copy of `GEOCLOCKF18G.bin`.
 
 | File or folder | Contents |
 |---|---|
-| `geoclock.a99`, `F18C/geoclock_f18.a99` | Full assembly listings, written by the build |
+| `geoclock.a99`, `F18C/geoclock_f18.a99` | Full assembly listings, written by the older build |
 | `build_tools/geoclock_code.a99` | Main code (both `build_tools` folders have a copy, so change both) |
 | `build_tools/`, `F18C/build_tools/` | Build scripts, data, assembler, test emulators and tests |
+| `banked/` | Banked build and test scripts (`make_banked.py`, `bank_common.py`, `test_banked.py`) |
 
 ## Credits
 
